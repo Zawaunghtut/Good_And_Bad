@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ကောင်းကြိုးဆိုးကြိုး နှင့် ဂြိုဟ်ပရိယာယ် ရှာဖွေစနစ်</title>
+    <style>
+        :root {
+            --bg-color: #090d16;
+            --card-bg: #111a2e;
+            --primary: #d4af37;
+            --primary-hover: #f3cf65;
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --border: #1e293b;
+            --inner-bg: #0b1324;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pyidaungsu', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0b111e, #1a102f);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .header p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .tabs {
+            display: flex;
+            background: #090f1d;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 16px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            background: var(--card-bg);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Rule Cards Styles */
+        .rule-section {
+            margin-bottom: 25px;
+        }
+
+        .rule-title {
+            font-size: 16px;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background: var(--inner-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            position: relative;
+        }
+
+        .card.good { border-left: 4px solid var(--success); }
+        .card.bad { border-left: 4px solid var(--danger); }
+
+        .card-num {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--text-muted);
+            opacity: 0.3;
+        }
+
+        .card h4 {
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .note-box {
+            background: rgba(214, 175, 55, 0.05);
+            border: 1px dashed var(--primary);
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #e2e8f0;
+        }
+
+        /* Pariyarl Finder Styles */
+        .search-container {
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 14px 20px;
+            background: var(--inner-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(214, 175, 55, 0.15);
+        }
+
+        .planet-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .planet-btn {
+            padding: 8px 14px;
+            background: var(--inner-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .planet-btn:hover, .planet-btn.active {
+            background: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+            font-weight: bold;
+        }
+
+        .planet-display-card {
+            background: var(--inner-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            display: none;
+        }
+
+        .planet-title-area {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            font-size: 13.5px;
+        }
+
+        .info-table td {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            vertical-align: top;
+        }
+
+        .info-table td:first-child {
+            width: 30%;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .info-table td:last-child {
+            color: #e2e8f0;
+        }
+
+        .vocab-box {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+
+        .vocab-num {
+            color: var(--primary);
+            font-weight: bold;
+            display: inline-block;
+            width: 40px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            color: var(--text-muted);
+            background: #090f1d;
+            border-top: 1px solid var(--border);
+        }
+
+        .highlight {
+            background: rgba(214, 175, 55, 0.3);
+            color: #fff;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>ကောင်းကြိုးဆိုးကြိုး နှင့် ဂြိုဟ်ပရိယာယ်စနစ်</h1>
+        <p>သာဝတ္ထိဆန်း အဟောဋီကာကျမ်းကြီးလာ ဝေါဟာရနှင့် အမည်ဖော်နည်းစနစ်</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('rules')">ကောင်းကြိုး / ဆိုးကြိုး ကြည့်ပုံ</button>
+        <button class="tab-btn" onclick="switchTab('pariyar')">ဂြိုဟ်ပရိယာယ် ဝေါဟာရ ရှာဖွေစနစ်</button>
+    </div>
+
+    <div class="content">
+        <div id="rules" class="tab-content active">
+            <div class="rule-section">
+                <div class="rule-title">🟢 ကောင်းကြိုး (၃) ချောင်း ကြိုးဆွဲပုံနှင့် အမည်ဖော်စနစ်</div>
+                <div class="grid-cards">
+                    <div class="card good">
+                        <div class="card-num">၁</div>
+                        <h4>တိုင်ထိပ်မှ တန်းစီးသို့ တစ်ချောင်း</h4>
+                        <p><strong>အမည်ဖော်စနစ်:</strong> တိုင်ထိပ်နှင့် တန်းစီးကို တွဲ၍ အမည်ဖော် ဟောပြောနိုင်သည်။</p>
+                    </div>
+                    <div class="card good">
+                        <div class="card-num">၂</div>
+                        <h4>တန်းစီးမှ တိုင်ထိပ်သို့ တစ်ချောင်း</h4>
+                        <p><strong>အမည်ဖော်စနစ်:</strong> တန်းစီးနှင့် တိုင်ထိပ်ကို ကွဲ၍ အမည်ဖော် ဟောပြောနိုင်သည်။</p>
+                    </div>
+                    <div class="card good">
+                        <div class="card-num">၃</div>
+                        <h4>တန်းကပ်မှ တန်းစီးသို့ တစ်ချောင်း</h4>
+                        <p><strong>အမည်ဖော်စနစ်:</strong> တန်းကပ်နှင့် တန်းစီးကို တွဲ၍ အမည်ဖော် ဟောပြောနိုင်သည်။</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule-section">
+                <div class="rule-title">🔴 ဆိုးကြိုး (၄) ချောင်း ကြိုးဆွဲပုံနှင့် အမည်ဖော်စနစ်</div>
+                <div class="grid-cards">
+                    <div class="card bad">
+                        <div class="card-num">၁</div>
+                        <h4>တိုင်ခြေမှ တိက္ခနိစ်သို့ တစ်ချောင်း</h4>
+                        <p><strong>အမည်ဖော်စနစ်:</strong> တိုင်ခြေနှင့် တိက္ခနိစ်ကို တွဲ၍ အမည်ဖော် ဟောပြောနိုင်သည်။</p>
+                    </div>
+                    <div class="card bad">
+                        <div class="card-num">၂</div>
+                        <h4>တိက္ခနိစ်မှ မန္ဒနိစ်သို့ တစ်ချောင်း</h4>
+                        <p><strong>အမည်ဖော်စနစ်:</strong> တိက္ခနိစ်နှင့် မန္ဒနိစ်ကို တွဲ၍ အမည်ဖော် ဟောပြောနိုင်သည်။</p>
+                    </div>
+                    <div class="card bad">
+                        <div class="card-num">၃</div>
+                        <h4>တိက္ခနိစ်မှ ပြခွင်သို့ တစ်ချောင်း</h4>
+                        <p><strong>အမည်ဖော်စနစ်:</strong> တိက္ခနိစ်နှင့် ပြခွင်ကို တွဲ၍ အမည်ဖော် ဟောပြောနိုင်သည်။</p>
+                    </div>
+                    <div class="card bad">
+                        <div class="card-num">၄</div>
+                        <h4>ပြခွင်မှ တိက္ခနိစ်သို့ တစ်ချောင်း</h4>
+                        <p><strong>အမည်ဖော်စနစ်:</strong> ပြခွင်နှင့် တိက္ခနိစ်ကို တွဲ၍ အမည်ဖော် ဟောပြောနိုင်သည်။</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <strong>💡 ကျမ်းလာမှတ်ချက် -</strong><br>
+                • တန်းစီးနှင့် တိုင်ထိပ်သည် အပြန်အလှန် ကြိုးဆွဲနိုင်သည်။ ပြခွင်နှင့် တိက္ခနိစ်သည် အပြန်အလှန် ကြိုးဆွဲနိုင်သည်။ ကျန်သော ကြိုးများသည် အောက်မှ အထက်သို့သာ ကြိုးဆွဲရမည်။<br>
+                • သက်ရှိသက်မဲ့ အမည်များကို ကောင်းအား ဆိုးအားကိုကြည့်ပြီး အကောင်းဆုံးအမည်၊ အလတ်စားကောင်းသောအမည်၊ အညံ့စားအမည်များကို ခွဲခြားဖော်ထုတ် ဟောပြောပါလေ။<br>
+                • ကောင်းကြိုးဆိုးကြိုးမှ အမည်ဖော်မရလျှင် အတ္တတိုင်နှင့် ပရတိုင်များကို (တိုင်ထိပ်ချင်း၊ ပြခွင်ချင်း၊ တန်းစီးချင်း၊ တန်းကပ်ချင်း၊ မန္ဒနိစ်ချင်း၊ တိက္ခနိစ်ချင်း၊ တိုင်ခြေချင်း) တူရာတွဲ၍ ခွဲခြားအမည်ဖော်နိုင်သည်။
+            </div>
+        </div>
+
+        <div id="pariyar" class="tab-content">
+            <div class="search-container">
+                <input type="text" id="search-input" class="search-box" placeholder="ရှာဖွေလိုသော ပရိယာယ် သို့မဟုတ် ဝေါဟာရကို ရိုက်နှိပ်ပါ... (ဥပမာ - အိုးအိမ်၊ အမိ၊ စက်ဘီး)" oninput="searchVocabulary()">
+            </div>
+
+            <div class="planet-selector">
+                <button class="planet-btn" id="btn-1" onclick="showPlanet(1)">တနင်္ဂနွေ (၁)</button>
+                <button class="planet-btn" id="btn-2" onclick="showPlanet(2)">တနင်္လာ (၂)</button>
+                <button class="planet-btn" id="btn-3" onclick="showPlanet(3)">အင်္ဂါ (၃)</button>
+                <button class="planet-btn" id="btn-4" onclick="showPlanet(4)">ဗုဒ္ဓဟူး (၄)</button>
+                <button class="planet-btn" id="btn-5" onclick="showPlanet(5)">ကြာသပတေး (၅)</button>
+                <button class="planet-btn" id="btn-6" onclick="showPlanet(6)">သောကြာ (၆)</button>
+                <button class="planet-btn" id="btn-7" onclick="showPlanet(7)">စနေ (၇)</button>
+                <button class="planet-btn" id="btn-8" onclick="showPlanet(8)">ရာဟု (၈)</button>
+            </div>
+
+            <div id="planet-display" class="planet-display-card">
+                </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 Zaw Aung Htut. All rights reserved.
+    </div>
+</div>
+
+<script>
+    // Planet Comprehensive Database
+    const planetDb = {
+        1: {
+            name: "တနင်္ဂနွေဂြိုဟ် (၁)",
+            meta: [
+                { k: "ဂဏန်းအားဖြင့်", v: "(၁) ဂဏန်း" },
+                { k: "အရပ်မျက်နှာအားဖြင့်", v: "အရှေ့မြောက်ထောင့်" },
+                { k: "ဂြိုဟ်သက်အားဖြင့်", v: "(၆) နှစ်" },
+                { k: "အရောင်အားဖြင့်", v: "အနီရောင်" },
+                { k: "အိမ်ထောင်စုအားဖြင့်", v: "အဘ" },
+                { k: "ကျား-မအားဖြင့်", v: "ကျား" },
+                { k: "အရပ်စိုးအားဖြင့်", v: "ဧသန်နှင့်ပြုပ္ပာ" },
+                { k: "ရတနာအားဖြင့်", v: "ဥဿဖယား" },
+                { k: "နံတူပရိယာယ်", v: "အိမ်၊ အိုး၊ ဥ၊ အင်း၊ အိုင်၊ အလုပ်၊ အုပ်ချုပ်သူ" },
+                { k: "ခန္ဓာကိုယ် / ရောဂါ", v: "အရိုး / အရိုးနာခြင်း၊ ခေါင်းကိုက်ခြင်း၊ ဦးခေါင်းပိုင်းရောဂါရခြင်း" },
+                { k: "သဏ္ဌာန် / အမှတ်", v: "လေးထောင့်ပျဉ်ကဲ့သို့ကိုယ်ရှိမည်၊ မျက်စိကြောင်ကြောင်ပြူးရောင်ရှိမည်၊ ကိုယ်ခန္ဓာပုကွဝဖိုင့်မည်။ ဦးခေါင်းတွင် အမာရွတ်/မှဲ့ ပါတတ်၏။" },
+                { k: "လူမျိုး", v: "ယိုးဒယားလူမျိုး၊ ကျွမ်းလူမျိုး" }
+            ],
+            vocabs: [
+                { n: "၁၊၁", text: "အင်ဥ၊ ဥဩ၊ အိုးအိမ်" },
+                { n: "၁၊၂", text: "အချုပ်၊ အကိုက်အခဲ၊ အင်္ကျီ၊ အကျဉ်း၊ အပ်ချုပ်စက်၊ ဦးခေါင်း၊ အုတ်ခဲ၊ အုတ်ကြွပ်" },
+                { n: "၁၊၃", text: "အုန်းဆွဲ၊ အုန်းစို့၊ အုန်းဆီ၊ အငြိမ့်၊ အုန်းဆံ၊ အဆုတ်၊ အုပ်ဆောင်း၊ အိမ်စေ၊ အဆီ၊ အစုစပ်" },
+                { n: "၁၊၄", text: "အူရောင်၊ အရူး၊ အရက်၊ အရိုး၊ အရိုက်၊ ဦးသျှောင်၊ အလိမ်၊ အလှူ၊ အာလူး၊ အုန်းယို၊ အုံးလွဲ" },
+                { n: "၁၊၅", text: "အမူ၊ အူးပေါက်၊ အင်းမြှုပ်၊ အိမ်မြှောင်၊ အိမ်ပျက်၊ အိုးပေါက်၊ အိမ်ဖောက်၊ အူပုပ်၊ အုန်းပန်း၊ အပြောင်း၊ အမွှေးတိုင်" },
+                { n: "၁၊၆", text: "အသည်းအသား၊ အသင်း၊ အိမ်သစ်၊ အိုးသစ်၊ အလုပ်သစ်၊ အိမ်သာ" }
+            ]
+        },
+        2: {
+            name: "တနင်္လာဂြိုဟ် (၂)",
+            meta: [
+                { k: "ဂဏန်းအားဖြင့်", v: "(၂) ဂဏန်း" },
+                { k: "အရပ်မျက်နှာအားဖြင့်", v: "အရှေ့အရပ်" },
+                { k: "ဂြိုဟ်သက်အားဖြင့်", v: "(၁၅) နှစ်" },
+                { k: "အရောင်အားဖြင့်", v: "အဖြူရောင်" },
+                { k: "အိမ်ထောင်စုအားဖြင့်", v: "အမိ" },
+                { k: "ကျား-မအားဖြင့်", v: "မ" },
+                { k: "အရပ်စိုးအားဖြင့်", v: "ပါလပ်နှင့် ပြုပ္ပာ" },
+                { k: "ရတနာအားဖြင့်", v: "ကြောင်ကျောက်" },
+                { k: "နံတူပရိယာယ်", v: "ငွေကား၊ ကျောက်၊ အချစ်အလှူမင်္ဂလာ၊ ကျောင်း၊ ကြိမ်၊ ကျီ၊ ကြောင်၊ ခွေး၊ ကြက်၊ ခို" },
+                { k: "ခန္ဓာကိုယ် / ရောဂါ", v: "အသွေး / နှလုံးရောဂါ၊ ရင်ကျပ်ရောဂါ၊ မျက်နှာပါးစောင်းတွင် ရောဂါရတတ်ခြင်း" },
+                { k: "သဏ္ဌာန် / အမှတ်", v: "ခေါင်းသေး၊ အရပ်တင့်တယ်၊ ကိုယ်လုံးကျစ်ကျစ်ဟန်ပါးပါး၊ မျက်စိဖြူ မျက်ရစ်ရှိ၊ ဆံပင်သွယ်အဖျားကော့။ ပါးပြင်တွင် မှဲ့ပါတတ်၏။" },
+                { k: "လူမျိုး", v: "ရှမ်းလူမျိုး၊ ယွန်းလူမျိုး" }
+            ],
+            vocabs: [
+                { n: "၂၊၁", text: "ခေါင်းအုံ၊ ခြေအိတ်" },
+                { n: "၂၊၂", text: "ငွေခွက်၊ ငွေကြိုး၊ ကျောက်ခွက်၊ ကျောက်ချဉ်၊ ဂျစ်ကား၊ ကျောက်ကပ်၊ ခြေကျင်း၊ ကျားကိုက်၊ ကျွဲခတ်၊ ခွေးကိုက်၊ ခေါင်းကိုက်၊ ခြေကျိုး" },
+                { n: "၂၊၃", text: "ကြေးစည်၊ ကျောက်စိမ်း၊ ကျောက်ဆောင်၊ ကြွေစွန်း၊ ခေါက်ဆွဲ၊ ကြာဆံ၊ ကက်ဆက်၊ ကျောက်ဆေး၊ ချောင်းဆိုး၊ ကင်ဆာ၊ ကျည်ဆန်၊ ကြိုးဆွဲ၊ ကြော်ငြာ" },
+                { n: "၂၊၄", text: "ခေါင်းလောင်း၊ ဂလိုက်၊ ခက်ရင်း၊ ကလောင်၊ ကွမ်းယာ၊ ကလစ်၊ ကုလားထိုင်၊ ကောက်ရိုး၊ ကန်ရေ၊ ကလေး" },
+                { n: "၂၊၅", text: "ကြေးမောင်း၊ ကျောက်ပျဉ်၊ ခမောက်၊ ခါးပတ်၊ ကားဘီး၊ ခဲဖျက်၊ ကျောက်ပေါက်၊ ကားမှောက်၊ ငှက်ဖျား" },
+                { n: "၂၊၆", text: "ကြယ်သီး၊ ခြေသုတ်၊ ကျားသစ်၊ ကြက်သွန်" },
+                { n: "၂၊၇", text: "ဂျင်ထိုး၊ ကြက်တိုက်၊ ကားတိုက်၊ ခါးနာ၊ ကြပ်ထုပ်၊ ခြင်းတောင်း၊ ခြင်ထောင်၊ ခေါက်ထီး၊ ခုတင်၊ ကုဋီ" }
+            ]
+        },
+        3: {
+            name: "အင်္ဂါဂြိုဟ် (၃)",
+            meta: [
+                { k: "ဂဏန်းအားဖြင့်", v: "(၃) ဂဏန်း" },
+                { k: "အရပ်မျက်နှာအားဖြင့်", v: "အရှေ့တောင်ထောင့်" },
+                { k: "ဂြိုဟ်သက်အားဖြင့်", v: "(၈) နှစ်" },
+                { k: "အရောင်အားဖြင့်", v: "မီးဂျီရောင်" },
+                { k: "အိမ်ထောင်စုအားဖြင့်", v: "လင်၊ ညီငယ်၊ ညီမငယ်" },
+                { k: "ကျား-မအားဖြင့်", v: "ကျား" },
+                { k: "အရပ်စိုးအားဖြင့်", v: "အဂ္ဂနှင့် ဒက္ခိဏ" },
+                { k: "ရတနာအားဖြင့်", v: "စိန်" },
+                { k: "နံတူပရိယာယ်", v: "စိန်၊ စက်၊ ဆေး၊ စစ်၊ ဆန်၊ ဆီ၊ ဆား၊ ဆင်၊ ဆိတ်၊ ဆောက်၊ ဆူး" },
+                { k: "ရောဂါအားဖြင့်", v: "သွေးလုံး၊ လေလုံး၊ အပင်း၊ အကျိတ်ရောဂါများ ရတတ်ခြင်း" },
+                { k: "သဏ္ဌာန် / အမှတ်", v: "ကိုယ်ခန္ဓာကြီးမား၊ မြင်းခေါင်းသွယ်၊ ခါးသေး၊ ခြေခွင်၊ ဆံပင်နီကျဲကျဲတိုတို၊ ဒေါသသံပါ၊ နဖူးမောက်။ ခြေလက်တွင် အမာရွတ်ပါတတ်၏။" },
+                { k: "လူမျိုး", v: "မွန်လူမျိုး" }
+            ],
+            vocabs: [
+                { n: "၃၊၁", text: "ဆီးအောင့်၊ စာဥ၊ စဉ့်အိုး၊ စက်အိမ်၊ ဆန်အိုး၊ ဆီအိုး၊ ဆားအိုး၊ ဆွဲအိတ်" },
+                { n: "၃၊၂", text: "ဆိုင်ကယ်၊ ဆိုက်ကား၊ ဆေးခန်း၊ စခန်း၊ စွပ်ကျယ်၊ စက်ကြိတ်၊ ဆေးခြောက်၊ ဆီးချို၊ ဆွဲကြိုး" },
+                { n: "၃၊၃", text: "ဆန်စက်၊ ဆီစက်၊ ဆီဆုံ၊ ဆံညှပ်၊ ညောင်စောင်း၊ စွပ်စွဲ၊ ဆူးစူး၊ ဆေးစွဲ" },
+                { n: "၃၊၄", text: "စလွယ်၊ ဇလုံ၊ စက်ရုံ၊ ဆေးရုံ၊ ဇရပ်၊ ဆေးလိပ်၊ ဆီးယို၊ ဆေးလုံး" },
+                { n: "၃၊၅", text: "စက်ဘီး၊ ဆောင်ပန်း၊ စားပွဲ၊ ဆပ်ပြာ၊ စပါး၊ စွတ်ပြုတ်၊ ဆေးမိ၊ အစာမိ၊ ဆေးမှား၊ အစာမှား၊ စက်ပျက်" },
+                { n: "၃၊၆", text: "စက်သစ်၊ ဆောက်သွား၊ ဆပ်သွားဖူး၊ အဆိပ်သင့်" },
+                { n: "၃၊၇", text: "စွယ်တော်၊ စာတိုက်၊ ဆေးတံ၊ စုတ်တံ၊ ဆံထိုး၊ ဆီးထိုး၊ ဆေးထိုး၊ ဇက်ထိုး" }
+            ]
+        },
+        4: {
+            name: "ဗုဒ္ဓဟူးဂြိုဟ် (၄)",
+            meta: [
+                { k: "ဂဏန်းအားဖြင့်", v: "(၄) ဂဏန်း" },
+                { k: "အရပ်မျက်နှာအားဖြင့်", v: "တောင်အရပ်" },
+                { k: "ဂြိုဟ်သက်အားဖြင့်", v: "၁၇ နှစ်" },
+                { k: "အရောင်အားဖြင့်", v: "အစိမ်းရောင်" },
+                { k: "အိမ်ထောင်စုအားဖြင့်", v: "သား၊ သမီး" },
+                { k: "ကျား-မအားဖြင့်", v: "မ" },
+                { k: "အရပ်စိုးအားဖြင့်", v: "ဧသန်ဥတ္တရေဒက္ခိဏေ" },
+                { k: "ရတနာအားဖြင့်", v: "ပုလဲ၊ ကျောက်" },
+                { k: "နံတူပရိယာယ်", v: "ရွှေ၊ လူ၊ လှဲ၊ လှေ၊ ဥယျာဉ်၊ လယ်ယာ၊ ဝက်၊ ယုန်" },
+                { k: "ခန္ဓာကိုယ် / ရောဂါ", v: "အရေပြား / သလိပ်ရောဂါ၊ လေရောဂါ၊ ယားယံသောအရေပြားရောဂါများ" },
+                { k: "သဏ္ဌာန် / အမှတ်", v: "ကိုယ်ခန္ဓာမနိမ့်မမြင့်ဝန်း၍ လှပ၊ မျက်နှာကြည်လင်၊ အပြောအဆိုပြေပြစ်။ လိင်တွင်မှဲ့ပါတတ်၊ ဝမ်းတွင်စာပါတတ်၏။" },
+                { k: "လူမျိုး", v: "ကတူးလူမျိုး၊ ကရင်လူမျိုး၊ ကချင်လူမျိုး" }
+            ],
+            vocabs: [
+                { n: "၄၊၁", text: "ရွှေအိုး၊ လွယ်အိတ်၊ ယွန်းအစ်၊ လေအောင့်၊ ရေအိုး၊ လိပ်ဥ" },
+                { n: "၄၊၂", text: "လက်ကောက်၊ လက်ကိုင်ပဝါ၊ ယွန်းရွက်၊ ရွှေကြုတ်၊ ရေခွက်၊ လက်ကျိုး၊ လိပ်ခေါင်းရောဂါ၊ ဝမ်းကိုက်" },
+                { n: "၄၊၃", text: "လက်စွပ်၊ လက်ဆွဲအိတ်၊ လှံစူး၊ လင်းဆွဲ၊ ဝဲစွဲ" },
+                { n: "၄၊၄", text: "လက်ရိုက်၊ ရွက်လှေ၊ လောင်းလှေ၊ လောက်လေးနှင့် ဝမ်းလျှော" },
+                { n: "၄၊၅", text: "ရွှေဘီး၊ လှည်းဘီး၊ ရေဘူး၊ ရေပိုက်၊ လင်ပန်းနှင့် လက်ဖက်၊ လိမ္မော်သီး၊ ရေဘေး၊ လေဘေး၊ ဝက်သက်" },
+                { n: "၄၊၆", text: "ရသေ့၊ ရဟတ်၊ လက်သည်း၊ လက်သုပ်" },
+                { n: "၄၊၇", text: "ရင်ထိုး၊ ရဲတင်း၊ ရွှေထီး၊ ရွက်တိုင်၊ ရထားတိုက်၊ လက်ထိပ်၊ လွှတိုက်၊ လှံထိုး၊ လေနာ၊ ရေနံ၊ ယားနာ" }
+            ]
+        },
+        5: {
+            name: "ကြာသပတေးဂြိုဟ် (၅)",
+            meta: [
+                { k: "ဂဏန်းအားဖြင့်", v: "(၅) ဂဏန်း" },
+                { k: "အရပ်မျက်နှာအားဖြင့်", v: "အနောက်အရပ်" },
+                { k: "ဂြိုဟ်သက်အားဖြင့်", v: "(၁၉) နှစ်" },
+                { k: "အရောင်အားဖြင့်", v: "အဝါရင့်ရွှေရောင်" },
+                { k: "အိမ်ထောင်စုအားဖြင့်", v: "ဆရာ၊ အုပ်ထိန်းသူ" },
+                { k: "ကျား-မအားဖြင့်", v: "ကျား" },
+                { k: "အရပ်စိုးအားဖြင့်", v: "ဒက္ခိဏနှင့် ဧသန်" },
+                { k: "ရတနာအားဖြင့်", v: "ပတ္တမြား" },
+                { k: "နံတူပရိယာယ်", v: "မိန်းမ၊ မြေ၊ မြင်း၊ မြ၊ မျောက်၊ ပညာ၊ ပိုးဘီး၊ ပိုက်၊ ဗျိုင်း၊ ပဲ" },
+                { k: "ခန္ဓာကိုယ် / ရောဂါ", v: "အဆီခဲ / ခံတွင်းပျက်ခြင်း၊ သွေးသက်ခြင်း၊ အစာမကြေလေပွခြင်း" },
+                { k: "သဏ္ဌာန် / အမှတ်", v: "ကိုယ်ခန္ဓာပုပုဝိုင်းဝန်းဖွံ့ဖြိုး၊ မျက်လုံးဖြူကြည်လင်၊ ဆံပင်ကြောင်ရှင်း။ ခြေလက်နဖူးတွင် စာအမှတ်ပါတတ်၏။" },
+                { k: "လူမျိုး", v: "မြန်မာလူမျိုး" }
+            ],
+            vocabs: [
+                { n: "၅၊၁", text: "မှန်အိမ်၊ မီးနေအိမ်၊ မြောက်ဥ၊ ပိန်းဥ၊ ဘဲဥ" },
+                { n: "၅၊၂", text: "မှောင်ခို၊ ပုခက်၊ မီးချောင်း၊ မီးကင်း၊ မီးခြစ်၊ ပချုတ်၊ ပိုက်ခေါင်း၊ ပိုက်ကွန်၊ ဖန်ခွက်၊ ဗိုက်ခွဲ၊ ဖွဲကြမ်း" },
+                { n: "၅၊၃", text: "ပုဆိန်၊ ပုဆိုး၊ ပဲဆီ၊ မျက်စဉ်း၊ မေ့ဆေး၊ ဖျဉ်းစွဲ၊ ပျားစွဲ၊ မျက်စိ၊ ပင်စိမ်းပင်" },
+                { n: "၅၊၄", text: "ပုလဲ၊ ပုလင်း၊ မွေ့ရာ၊ ပုဝါ၊ ဗလီ၊ ဘယက်၊ ဖလား၊ ဖယောင်းတိုင်၊ ဖဲရိုက်၊ ဘိန်းရှူ၊ မရန်း၊ ပဲလှော်" },
+                { n: "၅၊၅", text: "ပုရပိုက်၊ မျက်မှန်၊ ပီပါ၊ ပေါက်ပြား၊ မီးဖို၊ ပန်းပု၊ ဘိန်းဖြူ၊ ပေါင်မုန့်၊ မြေပဲ၊ ပန်းဘဲ၊ မတ်ပဲ" },
+                { n: "၅၊၆", text: "ပြာသာဒ်၊ ပိုက်သစ်၊ ဖျာသစ်၊ ပုတ်သင်" },
+                { n: "၅၊၇", text: "မော်တော်၊ မော်တာ၊ မင်းတုန်း၊ ဘဏ်တိုက်၊ ဗီရို၊ ပန်းထိမ်၊ ပေတံ၊ ဖောင်တိန်၊ မီးတုတ်၊ ဖွဲနု၊ ဗိုက်နာ၊ ပိတောက်၊ ပန်းတောင်း" }
+            ]
+        },
+        6: {
+            name: "သောကြာဂြိုဟ် (၆)",
+            meta: [
+                { k: "ဂဏန်းအားဖြင့်", v: "(၆) ဂဏန်း" },
+                { k: "အရပ်မျက်နှာအားဖြင့်", v: "မြောက်အရပ်" },
+                { k: "ဂြိုဟ်သက်အားဖြင့်", v: "(၂၁) နှစ်" },
+                { k: "အရောင်အားဖြင့်", v: "ဖြူသော့သော့ရောင်" },
+                { k: "အိမ်ထောင်စုအားဖြင့်", v: "မယားဆွေမျိုး" },
+                { k: "ကျား-မအားဖြင့်", v: "မ" },
+                { k: "အရပ်စိုးအားဖြင့်", v: "ဥတ္တရနှင့် အဂ္ဂိ" },
+                { k: "ရတနာအားဖြင့်", v: "သန္တာကျောက်" },
+                { k: "နံတူပရိယာယ်", v: "သွပ်၊ သံ၊ သစ်၊ သတ္ထု၊ သဲသွေး၊ သုက်၊ သင်၊ သန်း၊ သောင်" },
+                { k: "ခန္ဓာကိုယ် / ရောဂါ", v: "သုက်သွေး / သုက်ပျက်ခြင်း၊ သုက်ခန်းခြင်း၊ မေထုန်နာများ ရတတ်ခြင်း" },
+                { k: "သဏ္ဌာန် / အမှတ်", v: "ကိုယ်ဟန်တင့်တယ်နှစ်လိုဖွယ်ရှိ၊ မျက်စိလှ၊ ဆံပင်သွယ်ရှည်အဖျားကော့၊ လက်မှုပညာတတ်၊ ပလီစကားတတ်။ နောက်စေ့တွင် မှဲ့ပါတတ်၏။" },
+                { k: "လူမျိုး / အသံ", v: "သက်လူမျိုး၊ ကသည်းလူမျိုး / အသံကောင်း သီချင်းသံ အကင်းပါးလျက် စကားတတ်၏" }
+            ],
+            vocabs: [
+                { n: "၆၊၁", text: "သားရေအိတ်၊ သင်အူ၊ ဟင်းအိုး၊ သားအိမ်၊ သွေးအန်၊ သေးအိုး၊ သစ်အိမ်" },
+                { n: "၆၊၂", text: "သင်္ကန်း၊ သကြား၊ သကာ၊ သံချောင်း၊ သွပ်ချောင်း၊ သွားကျိုး၊ သံတောင်၊ သုက်ခန်း၊ သူကြီး၊ သူခိုး၊ သွေးကြော၊ သွေးကျန်၊ သံချိတ်၊ သွားကိုက်၊ သက်ကယ်" },
+                { n: "၆၊၃", text: "သစ်စက်၊ သိုက်စောင့်၊ သိုက်စာ၊ သစ်စေး၊ သံညှပ်၊ သွားစိုက်၊ သဇင်၊ သွေးဆေး၊ သွေးဆုတ်၊ သွေးဆုံး၊ သံဆေး" },
+                { n: "၆၊၄", text: "သလွန်၊ သံလမ်း၊ သောက်ရေ၊ သရက်၊ သက်ရင်း၊ သံရှ၊ သားရဲ၊ သလိပ်၊ သွေးလွန်၊ သွေးလုံး၊ သံလုံး၊ သလဲ၊ သွေးလှူ၊ သုက်လွန်" },
+                { n: "၆၊၅", text: "သင်္ဘော၊ သပိတ်၊ သင်းပိုင်၊ သပြေ၊ သင်ပုန်း၊ သစ်မွှေး၊ သားမင်း၊ သားပျက်၊ သုက်ပျက်၊ သပေါ့ဖျာ" },
+                { n: "၆၊၆", text: "သီဟိုဠ်" },
+                { n: "၆၊၇", text: "သေဋ္ဌေး၊ သွေးတိုး၊ သေနတ်၊ သွေးထွက်၊ သွားနာ၊ သဲထုပ်" }
+            ]
+        },
+        7: {
+            name: "စနေဂြိုဟ် (၇)",
+            meta: [
+                { k: "ဂဏန်းအားဖြင့်", v: "(၇) ဂဏန်း" },
+                { k: "အရပ်မျက်နှာအားဖြင့်", v: "အနောက်တောင်ထောင့်" },
+                { k: "ဂြိုဟ်သက်အားဖြင့်", v: "(၁၀) နှစ်" },
+                { k: "အရောင်အားဖြင့်", v: "အနက်ရောင်" },
+                { k: "အိမ်ထောင်စုအားဖြင့်", v: "ကျေးကျွန်အစေခံ" },
+                { k: "ကျား-မအားဖြင့်", v: "ကျား" },
+                { k: "အရပ်စိုးအားဖြင့်", v: "နရတိနှင့် အဂ္ဂိ" },
+                { k: "ရတနာအားဖြင့်", v: "ဂေါ်မုတ်ကျောက်၊ ပတ္တမြားနက်" },
+                { k: "နံတူပရိယာယ်", v: "ထီး၊ ထီ၊ ဓား၊ နတ်၊ ဖိနပ်၊ တုတ်၊ ထင်း၊ ဒေါန၊ ဓနိ၊ နှာနပ်၊ နို့နှီး" },
+                { k: "ခန္ဓာကိုယ် / ရောဂါ", v: "အကြော / ဗိုက်နာ၊ ဖျဉ်းစွဲ၊ အပင်းရှိ၊ လေလုံးရှိ၊ သွေးထွက်သံယိုဖြစ်ခြင်း" },
+                { k: "သဏ္ဌာန် / အမှတ်", v: "ပုလျှင်ဝဖိုင့်၊ ရှည်လျှင်ပိန်ရှည်လည်တံရှည်၊ မျက်စိကြောင်၊ ဆံပင်နီကြန့်ကြမ်း၊ သွားကြီး။ လိင်အင်္ဂါတွင် မှဲ့ပါတတ်၏။" },
+                { k: "လူမျိုး", v: "ကုလားလူမျိုး" }
+            ],
+            vocabs: [
+                { n: "၇၊၁", text: "တိုက်အိမ်၊ နားအူ၊ ဒယ်အိုး၊ ဒန်အိုး၊ ဓားအိမ်၊ ထုံးအိုး၊ နို့အိုး" },
+                { n: "၇၊၂", text: "တိုက်ခန်း၊ နားကပ်၊ တွင်ခုံ၊ တောကောင်း၊ တင်းကုပ်၊ ထွေးခံ၊ ထိုးကွင်း၊ ဒိန်ချဉ်၊ နှာခေါင်း၊ နွားကန်၊ ဓားခွဲ၊ နားကိုက်၊ တုပ်ကွေး" },
+                { n: "၇၊၃", text: "ဓာတ်စက်၊ နို့ဆီ၊ နို့စိမ်း၊ နားဆွဲ၊ နှမ်းဆီ၊ နှင်းဆီပန်း၊ တိမ်စွဲ၊ ထမ်းစင်၊ ထီးစုတ်၊ တဲစုတ်၊ တောဆိပ်" },
+                { n: "၇၊၄", text: "နာရီ၊ နီလာ၊ ဓာတ်လုံး၊ ထန်းလျက်၊ ထရံ၊ တန်းလျား၊ ဒူးရင်း၊ ဓားလွယ်၊ ဒူးယား၊ ဓာတ်ရိုက်၊ ဓာတ်လိုက်၊ ဓားရှ" },
+                { n: "၇၊၅", text: "ဓာတ်ပုံ၊ ဓာတ်မှန်၊ ဓာတ်မီး၊ တိုက်ပုံ၊ ထမ်းပိုး၊ ထုံးဘူး၊ ထမင်း၊ ဒမြ၊ ဓားမ၊ ထောပတ်၊ ဖတ်၊ တင်းပုတ်" },
+                { n: "၇၊၆", text: "ထီးသစ်၊ တိုက်သစ်၊ ထန်းသီး၊ နွားသိုး၊ ထယ်သွား" },
+                { n: "၇၊၇", text: "ဒုတ္ထာ၊ တင်းတိန်၊ ထနောင်း၊ နွားနောက်၊ တစ်တီတူး၊ တွံတေး၊ နွားနို့၊ တောက်တဲ့၊ နနွင်း၊ ဒူးနာ၊ ထွန်တုံး၊ ဓားထိုး၊ နို့နာ" }
+            ]
+        },
+        8: {
+            name: "ရာဟုဂြိုဟ် (၈)",
+            meta: [
+                { k: "ဂဏန်းအားဖြင့်", v: "(၈) ဂဏန်း" },
+                { k: "အရပ်မျက်နှာအားဖြင့်", v: "အနောက်မြောက်ထောင့်" },
+                { k: "ဂြိုဟ်သက်အားဖြင့်", v: "(၁၂) နှစ်" },
+                { k: "အရောင်အားဖြင့်", v: "ရွှံ့ပုပ်ရောင်အနက်ကျား" },
+                { k: "အိမ်ထောင်စုအားဖြင့်", v: "ရောဂါ" },
+                { k: "ကျား-မအားဖြင့်", v: "မ" },
+                { k: "အရပ်စိုးအားဖြင့်", v: "ပါဟပ်နှင့် နရတိ" },
+                { k: "ရတနာအားဖြင့်", v: "ဥဿဖယား" },
+                { k: "အမျိုးလေးမျိုး", v: "ရဟန်း၊ ဇော်ဂျီ၊ ရသေ့၊ ဒွန်းစဏ္ဍား၊ သူလျှို၊ သူပုန်၊ မုဆိုး" },
+                { k: "နံတူပရိယာယ်", v: "လေငန်းမိခြင်း၊ နာတာရှည်ဖြစ်ခြင်း၊ ရူးသွပ်ခြင်း၊ သတိမေ့လျော့ခြင်း" },
+                { k: "သဏ္ဌာန် / ရောဂါ", v: "အရပ်ရှည်ခြေကောက် သို့မဟုတ် အရပ်တိုဦးခေါင်းမျက်နှာခန္ဓာမညီ။ ကျောဆစ်၊ ခါးဆစ်၊ ရင်၊ ဝမ်း၊ ဒွါရတို့တွင် ရောဂါရတတ်ခြင်း။ ခြေတွင်မှဲ့ပါတတ်၏။" },
+                { k: "လူမျိုး / မှတ်ချက်", v: "တရုတ်လူမျိုး / *ရာဟုဝေါဟာရ ပရိယာယ်သည် အဟောနည်းသဖြင့် ဗုဒ္ဓဟူးဂြိုဟ်၌လည်း အကျုံးဝင်နွယ်စပ်ပါသည်။" }
+            ],
+            vocabs: [
+                { n: "၈၊၁", text: "ရေအိုး၊ ရင်အောင့်" },
+                { n: "၈၊၂", text: "ရှိန်းခို၊ ရေခွက်" },
+                { n: "၈၊၃", text: "ရှားစေး၊ ရေစစ်" },
+                { n: "၈၊၄", text: "ရွက်လှေ၊ ရွှေလိမ်" },
+                { n: "၈၊၅", text: "ရေဘူး၊ ရဲဘော်၊ ရေပုံး" },
+                { n: "၈၊၆", text: "ရိပ်သာ၊ ရင်သား၊ ရွှေဟောင်း" },
+                { n: "၈၊၇", text: "ရင်ထိုး၊ ရင်ထိန်း၊ ရေနစ်၊ ရထား" }
+            ]
+        }
+    };
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function showPlanet(id) {
+        document.querySelectorAll('.planet-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById('btn-' + id).classList.add('active');
+        
+        const data = planetDb[id];
+        const display = document.getElementById('planet-display');
+        display.style.display = 'block';
+        
+        let metaHtml = `<div class="planet-title-area">${data.name}</div><table class="info-table">`;
+        data.meta.forEach(m => {
+            metaHtml += `<tr><td>${m.k}</td><td>${m.v}</td></tr>`;
+        });
+        metaHtml += `<tr><td>ဝေါဟာရတွဲများ</td><td><div class="vocab-box">`;
+        
+        data.vocabs.forEach(v => {
+            metaHtml += `<div><span class="vocab-num">[${v.n}]</span> ${v.text}</div>`;
+        });
+        
+        metaHtml += `</div></td></tr></table>`;
+        display.innerHTML = metaHtml;
+        
+        // Clear search input when switching via buttons
+        document.getElementById('search-input').value = '';
+    }
+
+    function searchVocabulary() {
+        const query = document.getElementById('search-input').value.trim();
+        const display = document.getElementById('planet-display');
+        
+        if (!query) {
+            display.style.display = 'none';
+            document.querySelectorAll('.planet-btn').forEach(btn => btn.classList.remove('active'));
+            return;
+        }
+
+        document.querySelectorAll('.planet-btn').forEach(btn => btn.classList.remove('active'));
+        
+        let resultsHtml = `<div class="planet-title-area">🔍 ရှာဖွေတွေ့ရှိသည့် ရလဒ်များ</div>`;
+        let found = false;
+
+        for (let id in planetDb) {
+            const planet = planetDb[id];
+            let planetMatched = false;
+            let tempVocabsHtml = '';
+            
+            planet.vocabs.forEach(v => {
+                if (v.text.includes(query) || v.n.includes(query)) {
+                    found = true;
+                    planetMatched = true;
+                    // Highlight matching keyword
+                    const regex = new RegExp(query, 'g');
+                    const highlightedText = v.text.replace(regex, `<span class="highlight">${query}</span>`);
+                    tempVocabsHtml += `<div><span class="vocab-num">[${v.n}]</span> ${highlightedText}</div>`;
+                }
+            });
+
+            // Also check meta keywords
+            let tempMetaHtml = '';
+            planet.meta.forEach(m => {
+                if (m.v.includes(query) || m.k.includes(query)) {
+                    found = true;
+                    planetMatched = true;
+                    const regex = new RegExp(query, 'g');
+                    const highlightedVal = m.v.replace(regex, `<span class="highlight">${query}</span>`);
+                    tempMetaHtml += `<div><strong>${m.k}:</strong> ${highlightedVal}</div>`;
+                }
+            });
+
+            if (planetMatched) {
+                resultsHtml += `
+                    <div style="margin-bottom: 20px; padding: 12px; background: rgba(255,255,255,0.02); border-radius: 8px; border-left: 3px solid var(--primary);">
+                        <div style="color: var(--primary); font-weight: bold; margin-bottom: 8px;">✨ ${planet.name}</div>
+                        ${tempMetaHtml ? `<div style="font-size: 13px; margin-bottom: 8px; color: var(--text-muted);">${tempMetaHtml}</div>` : ''}
+                        ${tempVocabsHtml ? `<div class="vocab-box" style="font-size: 13.5px;">${tempVocabsHtml}</div>` : ''}
+                    </div>
+                `;
+            }
+        }
+
+        if (!found) {
+            resultsHtml += `<div style="text-align: center; color: var(--danger); padding: 20px; font-size: 14px;">"${query}" နှင့် ပတ်သက်သော ဝေါဟာရ ရှာမတွေ့ပါ။ စာလုံးပေါင်း ပြန်စစ်ကြည့်ပါ။</div>`;
+        }
+
+        display.style.display = 'block';
+        display.innerHTML = resultsHtml;
+    }
+
+    // Default Initialization
+    window.onload = function() {
+        showPlanet(1);
+    };
+</script>
+
+</body>
+</html>
